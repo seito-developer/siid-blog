@@ -27,7 +27,7 @@ export const LINE_CTA_DESCRIPTION =
 // 相談が主の記事（本文の中・サイドバー）の説明文。ボタンの文言は1行に収めるため短くし、
 // SiiD とは何か・2つのボタンが何かは、この説明文で伝える。
 export const COUNSELING_CTA_DESCRIPTION =
-  "AIプログラミングスクールSiiDの現役エンジニア＆元人事のプロに、無料カウンセリングで相談できます。公式LINEでは11の特典も受け取れます。";
+  "AIプログラミングスクールSiiDの講師に、無料カウンセリングで相談できます。公式LINEでは11の特典も受け取れます。";
 // 相談が主の記事の記事末カードで、SiiD の紹介文の後ろに足す一文
 export const LINE_CTA_SUFFIX = "公式LINEでは11の特典も受け取れます。";
 export const LINE_CTA_LABEL = "LINEで特典を受け取る";
