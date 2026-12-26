@@ -34,6 +34,7 @@ import {
   INTERVIEW_CATEGORY_SLUG,
 } from "@/app/category/categories";
 import { getArticleCategory } from "@/libs/article-category";
+import { ctaVariantFor } from "@/libs/cta-variant";
 import { getArticleThumbnail } from "@/libs/article-thumbnail";
 import { buildArticleDescription } from "@/libs/article-description";
 import { draftMode, cookies } from "next/headers";
@@ -64,6 +65,8 @@ export default async function BlogPostPage({
   const category = postCategory && findCategoryById(postCategory.id);
   // 受講生様実績の記事自身にはサイドバー導線を出さない（重複回避）
   const isInterviewArticle = category?.slug === INTERVIEW_CATEGORY_SLUG;
+  // CTA の主ボタン。技術記事は LINE 登録、それ以外は無料カウンセリング（Issue #160）
+  const ctaVariant = ctaVariantFor(postCategory?.id, slug);
 
   // 本文の後処理（サニタイズ → 見出し id 付与 → h2 区切り分割）と本文途中 CTA の挿入位置
   const articleContent = await buildArticleContent(post.contents || "");
@@ -202,11 +205,12 @@ export default async function BlogPostPage({
               segments={articleContent.segments}
               slug={slug}
               inlineCtas={inlineCtas}
+              ctaVariant={ctaVariant}
             />
 
             {/* 本文末: シェアボタン → 統合CTA（著者カードは本文前へ移動・Issue #90） */}
             <ShareButtons url={articleUrl} title={post.title} />
-            <ArticleCtaCard slug={slug} />
+            <ArticleCtaCard slug={slug} variant={ctaVariant} />
 
             {/* 本文末に 受講生様実績 → 関連記事 → YouTube を縦積み（SP・PC 共通。
                 PC もサイドバーは目次と CV ウィジェットだけにした・Issue #150） */}
@@ -235,7 +239,7 @@ export default async function BlogPostPage({
                 className="min-h-0 overflow-y-auto"
               />
               <div className="shrink-0">
-                <CvWidget slug={slug} />
+                <CvWidget slug={slug} variant={ctaVariant} />
               </div>
             </div>
           </aside>

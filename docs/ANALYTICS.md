@@ -45,7 +45,7 @@ CTA を追加・変更する際は必ず本書のルールに従うこと。
 |---|---|
 | `counseling` | 無料個別面談 |
 | `document` | 資料請求（Issue #65。正式 URL 確定まで暫定リンク） |
-| `line` | 公式LINE（Issue #65。正式 URL 確定まで暫定リンク） |
+| `line` | LINEで特典を受け取る（UTAGE の登録経路「SiiD BLOG」。Issue #160）。記事内・サイドバー・記事末に出す。技術記事（プログラミング・マーケティング）では主ボタン、それ以外では副ボタン。**UTM は付けない**（UTAGE は登録経路を `mtid` で数え、UTM を使わないため）。位置・記事の区別は GA4 の `cta_click` で行う |
 | `service` / `benefit` / `campaign` | ヒーローカルーセル各スライド（Issue #63） |
 | `youtube_seito` / `youtube_siid` | YouTube 各チャンネル（Issue #65） |
 
@@ -57,7 +57,7 @@ CTA クリック時に `web/src/components/cta-link.tsx` が以下のイベン�
 
 - **イベント名**: `cta_click`
 - **パラメータ**:
-  - `cta_type` — CTA 種別（上記の語彙。現状は `counseling`）
+  - `cta_type` — CTA 種別（上記の語彙。記事では `counseling` と `line`）
   - `cta_position` — CTA 位置（上記の語彙。現状は `article_bottom`）
   - `article_slug` — 記事の slug
   - `link_url` — 遷移先 URL（UTM 付き）
