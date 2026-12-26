@@ -34,6 +34,8 @@ CTA を追加・変更する際は必ず本書のルールに従うこと。
 | `hero` | TOP ヒーローカルーセルのスライド（Issue #63） |
 | `cta_band` | TOP のスクール紹介 CTA 帯（Issue #65） |
 | `top_youtube` | TOP の YouTube セクション（Issue #65） |
+| `inline` | 記事本文途中の CTA。1つ目の h2 節の後（2つ目の h2 の直前）。h2 が3個以上の記事に入る（Issue #69 / #145） |
+| `inline_mid` | 記事本文途中の2つ目の CTA。h2 が6個以上の記事だけ、真ん中の h2 の直前に入る（Issue #145） |
 
 今後 CTA を増やす場合（本文途中・追従バー等）は、`article_middle` / `sticky_bar` のように追加し本表を更新する。
 

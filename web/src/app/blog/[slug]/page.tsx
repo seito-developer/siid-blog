@@ -17,7 +17,7 @@ import CvWidget from "@/components/cv-widget";
 import SidebarYouTube from "@/components/sidebar-youtube";
 import InterviewLinkCard from "@/components/interview-link-card";
 import PrevNextNav from "@/components/prev-next-nav";
-import { buildArticleContent, inlineCtaSegmentIndex } from "@/libs/article-content";
+import { buildArticleContent, inlineCtaPlacements } from "@/libs/article-content";
 import { getRelatedArticles } from "@/libs/related-articles";
 import { getAdjacentArticles } from "@/libs/adjacent-articles";
 import { isAiAuthor, isSeitoAuthor } from "@/libs/author";
@@ -62,7 +62,7 @@ export default async function BlogPostPage({
 
   // 本文の後処理（サニタイズ → 見出し id 付与 → h2 区切り分割）と本文途中 CTA の挿入位置
   const articleContent = await buildArticleContent(post.contents || "");
-  const inlineCtaIndex = inlineCtaSegmentIndex(articleContent.segments.length);
+  const inlineCtas = inlineCtaPlacements(articleContent.segments);
   // 関連記事は1回だけ取得し、SP（本文末）と PC（サイドバー）で使い回す（Issue #56 / #66）
   const relatedArticles = await getRelatedArticles(postCategory?.id, slug);
   // 前後記事ナビ（同カテゴリの publishedAt 前後1件ずつ・Issue #71）
@@ -187,7 +187,7 @@ export default async function BlogPostPage({
               author={post.author || null}
               segments={articleContent.segments}
               slug={slug}
-              inlineCtaIndex={inlineCtaIndex}
+              inlineCtas={inlineCtas}
             />
 
             {/* 本文末: シェアボタン → 統合CTA（著者カードは本文前へ移動・Issue #90） */}
