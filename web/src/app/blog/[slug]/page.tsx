@@ -20,7 +20,12 @@ import PrevNextNav from "@/components/prev-next-nav";
 import { buildArticleContent, inlineCtaPlacements } from "@/libs/article-content";
 import { getRelatedArticles } from "@/libs/related-articles";
 import { getAdjacentArticles } from "@/libs/adjacent-articles";
-import { isAiAuthor, isSeitoAuthor } from "@/libs/author";
+import {
+  isAiAuthor,
+  isSeitoAuthor,
+  SEITO_BOOKS,
+  SEITO_PERSON_EXTRA,
+} from "@/libs/author";
 import { getBlogPost } from "./getBlogPost";
 import { defaultAuthor } from "./defaultAuthor";
 import {
@@ -96,7 +101,12 @@ export default async function BlogPostPage({
           ? { description: post.author!.description }
           : {}),
         ...(isSeitoAuthor(post.author)
-          ? { url: YOUTUBE_SEITO_URL, sameAs: [YOUTUBE_SEITO_URL, X_URL] }
+          ? {
+              url: YOUTUBE_SEITO_URL,
+              sameAs: [YOUTUBE_SEITO_URL, X_URL],
+              // 肩書き・所属・採用実績・著書（Issue #155）
+              ...SEITO_PERSON_EXTRA,
+            }
           : {}),
       };
   const articleJsonLd = {
@@ -150,6 +160,10 @@ export default async function BlogPostPage({
       )}
       <JsonLd data={articleJsonLd} />
       <JsonLd data={breadcrumbJsonLd} />
+      {/* セイト先生の記事だけ、著書を著者（Person の @id）に結びつけて出す（Issue #155） */}
+      {isSeitoAuthor(post.author) && (
+        <JsonLd data={{ "@context": "https://schema.org", "@graph": SEITO_BOOKS }} />
+      )}
       <Breadcrumbs items={categoryBreadcrumbs} />
       <BlogHeader
         category={postCategory ? displayCategoryName(postCategory) : ""}
