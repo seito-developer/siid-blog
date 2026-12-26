@@ -194,9 +194,10 @@ export default async function BlogPostPage({
             <ShareButtons url={articleUrl} title={post.title} />
             <ArticleCtaCard slug={slug} />
 
-            {/* SP: 関連記事 → YouTube を本文末に縦積み（PC はサイドバー側で表示） */}
-            <div className="px-6 lg:hidden">
-              {/* 受講生様実績への導線（SP）。実績記事自身では出さない */}
+            {/* 本文末に 受講生様実績 → 関連記事 → YouTube を縦積み（SP・PC 共通。
+                PC もサイドバーは目次と CV ウィジェットだけにした・Issue #150） */}
+            <div className="px-6 lg:px-0">
+              {/* 受講生様実績への導線。実績記事自身では出さない */}
               {!isInterviewArticle && (
                 <div className="mb-12">
                   <InterviewLinkCard />
@@ -209,15 +210,19 @@ export default async function BlogPostPage({
             </div>
           </div>
 
-          {/* PC サイドバー: 目次 → 受講生様実績 → YouTube → 関連記事 → CVウィジェット
-              （Issue #66。CV ウィジェットは最下部へ移動・Issue #94） */}
-          <aside className="hidden lg:block">
-            <div className="sticky top-24 space-y-8">
-              <ArticleToc headings={articleContent.headings} variant="desktop" />
-              {!isInterviewArticle && <InterviewLinkCard />}
-              <SidebarYouTube slug={slug} variant="sidebar" />
-              <RelatedArticles articles={relatedArticles} variant="sidebar" />
-              <CvWidget slug={slug} />
+          {/* PC サイドバー: 目次 → CVウィジェット（Issue #66 / #94 / #150）。
+              aside を本文と同じ高さに伸ばし（self-stretch）、記事の最後まで追従させる。
+              目次が長い記事でも画面からはみ出さないよう、目次の中だけスクロールさせる */}
+          <aside className="hidden lg:block lg:self-stretch">
+            <div className="sticky top-24 flex max-h-[calc(100vh-7rem)] flex-col gap-8">
+              <ArticleToc
+                headings={articleContent.headings}
+                variant="desktop"
+                className="min-h-0 overflow-y-auto"
+              />
+              <div className="shrink-0">
+                <CvWidget slug={slug} />
+              </div>
             </div>
           </aside>
         </div>
