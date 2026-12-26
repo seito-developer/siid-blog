@@ -1,6 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import CtaLink from "./cta-link";
-import { COUNSELING_URL } from "@/app/links";
+import { COUNSELING_BOOKING_URL } from "@/app/links";
 
 // 本文途中のインライン CTA（Issue #69）。
 // 文脈接続型の控えめなカード。ポップアップは使わない多点配置の一つ。
@@ -20,11 +20,11 @@ export default function InlineCta({
           「本気で学んでみたい」と思ったら
         </p>
         <p className="mt-1 text-sm text-gray-600">
-          現役エンジニア＆元人事のプロに、無料の個別面談で相談できます。
+          現役エンジニア＆元人事のプロに、無料カウンセリングで相談できます。
         </p>
       </div>
       <CtaLink
-        baseUrl={COUNSELING_URL}
+        baseUrl={COUNSELING_BOOKING_URL}
         ctaType="counseling"
         ctaPosition={position}
         articleSlug={slug}

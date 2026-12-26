@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Menu, Search, X } from "lucide-react";
 import { CATEGORIES } from "@/app/category/categories";
-import { COUNSELING_URL } from "@/app/links";
+import { COUNSELING_BOOKING_URL } from "@/app/links";
 import CtaLink from "@/components/cta-link";
 
 // グローバルヘッダー（Issue #62）。全ページ共通・sticky。
@@ -38,7 +38,7 @@ function Logo() {
 function HeaderCta({ className }: { className?: string }) {
   return (
     <CtaLink
-      baseUrl={COUNSELING_URL}
+      baseUrl={COUNSELING_BOOKING_URL}
       ctaType="counseling"
       ctaPosition="header"
       articleSlug="top"
