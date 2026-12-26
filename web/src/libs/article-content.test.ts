@@ -1,16 +1,68 @@
 import { describe, expect, it } from "vitest";
-import { buildArticleContent, inlineCtaSegmentIndex } from "./article-content";
+import { buildArticleContent, inlineCtaPlacements } from "./article-content";
 
-describe("inlineCtaSegmentIndex", () => {
-  it("セグメントが4未満なら挿入しない（null）", () => {
-    expect(inlineCtaSegmentIndex(0)).toBeNull();
-    expect(inlineCtaSegmentIndex(1)).toBeNull();
-    expect(inlineCtaSegmentIndex(3)).toBeNull();
+// 導入部あり: [導入, h2節1, h2節2, ...]
+const withIntro = (h2Count: number) => [
+  "<p>導入</p>",
+  ...Array.from({ length: h2Count }, (_, i) => `<h2>見出し${i + 1}</h2><p>本文</p>`),
+];
+// 導入部なし（本文が h2 から始まる）: [h2節1, h2節2, ...]
+const withoutIntro = (h2Count: number) => withIntro(h2Count).slice(1);
+
+describe("inlineCtaPlacements", () => {
+  it("h2 が3個未満の記事には入れない", () => {
+    expect(inlineCtaPlacements([])).toEqual([]);
+    expect(inlineCtaPlacements(withIntro(0))).toEqual([]);
+    expect(inlineCtaPlacements(withIntro(2))).toEqual([]);
+    expect(inlineCtaPlacements(withoutIntro(2))).toEqual([]);
   });
 
-  it("セグメントが4以上なら2番目のh2セクションの後（index 2）に挿入する", () => {
-    expect(inlineCtaSegmentIndex(4)).toBe(2);
-    expect(inlineCtaSegmentIndex(10)).toBe(2);
+  it("1つ目の h2 節の後（2つ目の h2 の直前）に入れる", () => {
+    // 導入あり: index 1（= 導入 + h2節1）の直後
+    expect(inlineCtaPlacements(withIntro(3))).toEqual([
+      { index: 1, position: "inline" },
+    ]);
+    expect(inlineCtaPlacements(withIntro(5))).toEqual([
+      { index: 1, position: "inline" },
+    ]);
+  });
+
+  it("導入部が無い記事でも1つ目の h2 節の後に入れる", () => {
+    expect(inlineCtaPlacements(withoutIntro(3))).toEqual([
+      { index: 0, position: "inline" },
+    ]);
+  });
+
+  it("h2 が6個以上なら真ん中の h2 の直前にもう1つ入れる", () => {
+    // 6節: 3節目の後（4つ目の h2 の直前）
+    expect(inlineCtaPlacements(withIntro(6))).toEqual([
+      { index: 1, position: "inline" },
+      { index: 3, position: "inline_mid" },
+    ]);
+    // 7節: 3節目の後（4つ目＝真ん中の h2 の直前）
+    expect(inlineCtaPlacements(withIntro(7))).toEqual([
+      { index: 1, position: "inline" },
+      { index: 3, position: "inline_mid" },
+    ]);
+    // 10節: 5節目の後（6つ目の h2 の直前）
+    expect(inlineCtaPlacements(withIntro(10))).toEqual([
+      { index: 1, position: "inline" },
+      { index: 5, position: "inline_mid" },
+    ]);
+    // 導入なし6節
+    expect(inlineCtaPlacements(withoutIntro(6))).toEqual([
+      { index: 0, position: "inline" },
+      { index: 2, position: "inline_mid" },
+    ]);
+  });
+
+  it("buildArticleContent の分割結果と組み合わせて、2つ目の h2 の直前を指す", async () => {
+    const { segments } = await buildArticleContent(
+      "<p>導入</p><h2>A</h2><p>a</p><h2>B</h2><p>b</p><h2>C</h2><p>c</p>"
+    );
+    const [first] = inlineCtaPlacements(segments);
+    expect(segments[first.index]).toContain(">A<");
+    expect(segments[first.index + 1]).toContain(">B<");
   });
 });
 
