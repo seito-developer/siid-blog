@@ -7,6 +7,7 @@ const notoSansJP = Inter({ subsets: ["latin"] });
 import InlineCta from "@/components/inline-cta";
 import { AuthorProps } from "@/interfaces/common";
 import type { InlineCtaPlacement } from "@/libs/article-content";
+import type { CtaVariant } from "@/libs/cta-variant";
 
 // 記事本文（Issue #67 / #69）。
 // 本文は buildArticleContent で「サニタイズ → 見出し id 付与 → h2 区切り分割」した
@@ -20,12 +21,14 @@ type ArticleBodyProps = {
   author: AuthorProps | null;
   slug: string;
   inlineCtas: InlineCtaPlacement[];
+  ctaVariant: CtaVariant;
 };
 
 export default function ArticleBody({
   segments,
   slug,
   inlineCtas,
+  ctaVariant,
 }: ArticleBodyProps) {
   // 最後のセグメントの後ろ（＝記事末）には入れない。重複・逆順も除く
   const valid = inlineCtas
@@ -52,7 +55,11 @@ export default function ArticleBody({
               <div dangerouslySetInnerHTML={{ __html: block.html }} />
             </div>
             {block.ctaAfter && (
-              <InlineCta slug={slug} position={block.ctaAfter.position} />
+              <InlineCta
+                slug={slug}
+                position={block.ctaAfter.position}
+                variant={ctaVariant}
+              />
             )}
           </Fragment>
         ))}

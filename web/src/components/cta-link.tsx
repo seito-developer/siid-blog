@@ -12,6 +12,8 @@ type CtaLinkProps = {
   ctaType: string; // counseling / document / line / youtube / x など
   ctaPosition: string; // article_bottom など CTA の設置位置
   articleSlug: string;
+  // false のときは UTM を付けない（UTAGE の LINE 登録経路など、遷移先が UTM を使わないリンク。Issue #160）
+  utm?: boolean;
   className?: string;
   children: React.ReactNode;
 };
@@ -21,13 +23,16 @@ export default function CtaLink({
   ctaType,
   ctaPosition,
   articleSlug,
+  utm = true,
   className,
   children,
 }: CtaLinkProps) {
-  const href = withUtm(baseUrl, {
-    campaign: articleSlug,
-    content: `${ctaPosition}_${ctaType}`,
-  });
+  const href = utm
+    ? withUtm(baseUrl, {
+        campaign: articleSlug,
+        content: `${ctaPosition}_${ctaType}`,
+      })
+    : baseUrl;
 
   const handleClick = () => {
     // gtag 未ロード（広告ブロッカー等）でもリンク遷移は妨げない
