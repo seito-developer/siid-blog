@@ -23,5 +23,11 @@ export function ctaVariantFor(
 // 技術記事（LINE が主）で使う見出しと説明文。特典の数・名前の正本は LINE 特典の一覧（11個）。
 export const LINE_CTA_TITLE = "学習の進め方に迷ったら";
 export const LINE_CTA_DESCRIPTION =
-  "ショートカットキー42選、JavaScriptおみくじアプリ開発教材など、11の特典をLINEで受け取れます。";
+  "AIプログラミングスクールSiiDの公式LINEで、AI活用プログラミング学習の始め方、電子書籍『180日でITエンジニアになる方法』など、11の特典を受け取れます。転職の相談は無料カウンセリングで。";
+// 相談が主の記事（本文の中・サイドバー）の説明文。ボタンの文言は1行に収めるため短くし、
+// SiiD とは何か・2つのボタンが何かは、この説明文で伝える。
+export const COUNSELING_CTA_DESCRIPTION =
+  "AIプログラミングスクールSiiDの現役エンジニア＆元人事のプロに、無料カウンセリングで相談できます。公式LINEでは11の特典も受け取れます。";
+// 相談が主の記事の記事末カードで、SiiD の紹介文の後ろに足す一文
+export const LINE_CTA_SUFFIX = "公式LINEでは11の特典も受け取れます。";
 export const LINE_CTA_LABEL = "LINEで特典を受け取る";

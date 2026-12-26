@@ -2,6 +2,7 @@ import { ArrowRight, MessageCircle } from "lucide-react";
 import CtaLink from "./cta-link";
 import { COUNSELING_BOOKING_URL, LINE_URL } from "@/app/links";
 import {
+  COUNSELING_CTA_DESCRIPTION,
   CtaVariant,
   LINE_CTA_DESCRIPTION,
   LINE_CTA_LABEL,
@@ -65,7 +66,7 @@ export default function InlineCta({
       <p className="mt-1 text-sm text-gray-600">
         {lineFirst
           ? LINE_CTA_DESCRIPTION
-          : "現役エンジニア＆元人事のプロに、無料カウンセリングで相談できます。"}
+          : COUNSELING_CTA_DESCRIPTION}
       </p>
       <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
         {lineFirst

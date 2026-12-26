@@ -5,6 +5,7 @@ import {
   CtaVariant,
   LINE_CTA_DESCRIPTION,
   LINE_CTA_LABEL,
+  LINE_CTA_SUFFIX,
   LINE_CTA_TITLE,
 } from "@/libs/cta-variant";
 
@@ -85,6 +86,12 @@ export default function CtaCard({
             SiiDはYouTube 13万人のセイト先生が主任講師のAIプログラミングスクール。
             <br className="hidden sm:block" />
             元人事部長＆現役エンジニアによる徹底指導で、生涯年収を大きくアップさせませんか？
+            {variant === "counseling" && (
+              <>
+                <br className="hidden sm:block" />
+                {LINE_CTA_SUFFIX}
+              </>
+            )}
           </p>
         </>
       )}

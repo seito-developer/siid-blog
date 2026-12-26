@@ -2,6 +2,7 @@ import { CalendarCheck, MessageCircle } from "lucide-react";
 import CtaLink from "./cta-link";
 import { COUNSELING_URL, LINE_URL } from "@/app/links";
 import {
+  COUNSELING_CTA_DESCRIPTION,
   CtaVariant,
   LINE_CTA_DESCRIPTION,
   LINE_CTA_LABEL,
@@ -66,7 +67,7 @@ export default function CvWidget({
       <p className="mt-2 text-xs leading-relaxed text-white/80">
         {lineFirst
           ? LINE_CTA_DESCRIPTION
-          : "現役エンジニア＆元人事のプロが、あなたの状況に合わせて無料でご案内します。"}
+          : COUNSELING_CTA_DESCRIPTION}
       </p>
       <div className="mt-4 flex flex-col gap-2.5">
         {lineFirst
