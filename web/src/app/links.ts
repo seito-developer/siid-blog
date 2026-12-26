@@ -3,6 +3,8 @@
 export const SIID_SITE_URL = "https://bug-fix.org/siid";
 // 記事末 CTA の遷移先。無料個別面談 LP に集約（Issue #57 レビュー反映）
 export const COUNSELING_URL = "https://bug-fix.org/siid/lp-career";
+// 「SiiD無料カウンセリング」ボタンの遷移先。転職LPの予約枠へ直接飛ばす（Issue #147）
+export const COUNSELING_BOOKING_URL = `${COUNSELING_URL}#counselling`;
 // TODO(owner): 資料請求・公式LINE の正式 URL が決まり次第差し替える。
 // 現状は SiiD サービスサイトへ暫定誘導（Issue #65・オーナー確認済み）。
 export const DOCUMENT_URL = SIID_SITE_URL;
