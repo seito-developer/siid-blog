@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Menu, Search, X } from "lucide-react";
 import { CATEGORIES } from "@/app/category/categories";
 import { COUNSELING_BOOKING_URL } from "@/app/links";
@@ -35,13 +35,17 @@ function Logo() {
 }
 
 // ヘッダー CTA（PC・SP 共通で使い回す）
+// 記事ページでは utm_campaign / article_slug に記事のスラッグを入れ、
+// どの記事から押されたか分かるようにする。記事以外は "top"（Issue #152）
 function HeaderCta({ className }: { className?: string }) {
+  const pathname = usePathname();
+  const articleSlug = pathname?.match(/^\/blog\/([^/]+)/)?.[1] ?? "top";
   return (
     <CtaLink
       baseUrl={COUNSELING_BOOKING_URL}
       ctaType="counseling"
       ctaPosition="header"
-      articleSlug="top"
+      articleSlug={articleSlug}
       className={className}
     >
       SiiD無料カウンセリング

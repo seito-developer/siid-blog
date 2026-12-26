@@ -30,7 +30,7 @@ CTA を追加・変更する際は必ず本書のルールに従うこと。
 | 値 | 場所 |
 |---|---|
 | `article_bottom` | 記事末の CTA カード |
-| `header` | グローバルヘッダーの「無料で相談する」（Issue #62） |
+| `header` | グローバルヘッダーの「SiiD無料カウンセリング」（Issue #62）。記事ページでは `utm_campaign` に記事の slug が入る（Issue #152） |
 | `hero` | TOP ヒーローカルーセルのスライド（Issue #63） |
 | `cta_band` | TOP のスクール紹介 CTA 帯（Issue #65） |
 | `top_youtube` | TOP の YouTube セクション（Issue #65） |

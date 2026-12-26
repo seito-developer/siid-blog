@@ -110,6 +110,23 @@ function TocList({
 
 export default function ArticleToc({ headings, variant, className }: Props) {
   const activeId = useActiveHeading(headings);
+  const navRef = useRef<HTMLElement>(null);
+
+  // PC: 目次が長く中だけスクロールする場合（Issue #150）、現在地の見出しが
+  // 目次の表示範囲から外れないよう、目次の中だけをスクロールする。
+  // scrollIntoView はページ全体も動かすため使わず、scrollTop を直接動かす
+  useEffect(() => {
+    const nav = navRef.current;
+    if (variant !== "desktop" || !nav || !activeId) return;
+    if (nav.scrollHeight <= nav.clientHeight) return;
+    const link = nav.querySelector<HTMLElement>('[aria-current="location"]');
+    if (!link) return;
+    const navRect = nav.getBoundingClientRect();
+    const linkRect = link.getBoundingClientRect();
+    if (linkRect.top < navRect.top || linkRect.bottom > navRect.bottom) {
+      nav.scrollTop += linkRect.top - navRect.top - nav.clientHeight / 3;
+    }
+  }, [activeId, variant]);
 
   if (headings.length === 0) {
     return null;
@@ -130,7 +147,7 @@ export default function ArticleToc({ headings, variant, className }: Props) {
   }
 
   return (
-    <nav aria-label="目次" className={className}>
+    <nav ref={navRef} aria-label="目次" className={className}>
       <p className="mb-3 flex items-center gap-2 text-sm font-bold text-siid-text">
         <ListTree className="h-4 w-4" aria-hidden />
         目次
